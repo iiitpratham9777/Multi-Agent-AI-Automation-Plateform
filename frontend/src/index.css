@@ -1,0 +1,576 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   Wise Design System — MAP Platform
+   Fonts: Manrope (display/hero weight 800-900) + Inter (body weight 400-600)
+   ────────────────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "calt";
+  }
+
+  /* ── App shell body: sage canvas ── */
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #e8ebe6;
+    color: #0e0f0c;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Auth pages keep the dark canvas via explicit bg override in their own roots */
+  body.theme-dark {
+    background-color: #0b0e11;
+    color: #eaecef;
+  }
+
+  ::selection {
+    background: #9fe870;
+    color: #0e0f0c;
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: #c5edab;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #9fe870; }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', 'Inter', sans-serif;
+    font-weight: 900;
+    color: #0e0f0c;
+    line-height: 1.1;
+  }
+}
+
+/* ── Wise Component Classes ───────────────────────────────────────────────── */
+@layer components {
+
+  /* ── Buttons ─────────────────────────────────────────────────────────── */
+
+  /* Primary — lime-green CTA pill */
+  .btn-wise-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    color: #0e0f0c;
+    background: #9fe870;
+    border: none;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 100ms ease;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .btn-wise-primary:hover:not(:disabled) {
+    background: #cdffad;
+  }
+  .btn-wise-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn-wise-primary:disabled {
+    background: #c8e8b5;
+    color: #868685;
+    cursor: not-allowed;
+  }
+
+  /* Secondary — sage-tinted */
+  .btn-wise-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    color: #0e0f0c;
+    background: #e8ebe6;
+    border: none;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .btn-wise-secondary:hover:not(:disabled) {
+    background: #d4d9d1;
+  }
+
+  /* Tertiary — white with ink border */
+  .btn-wise-tertiary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 24px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    color: #0e0f0c;
+    background: #ffffff;
+    border: 1px solid #0e0f0c;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .btn-wise-tertiary:hover:not(:disabled) {
+    background: #f5f8f3;
+  }
+
+  /* Legacy alias — many pages use btn-primary, keep pointing to wise primary */
+  .btn-primary {
+    @apply btn-wise-primary;
+    border-radius: 24px;
+    padding: 11px 22px;
+    font-size: 14px;
+  }
+
+  /* ── Cards ───────────────────────────────────────────────────────────── */
+
+  /* Default white card on sage canvas */
+  .wise-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 24px;
+  }
+
+  /* Sage-tinted feature card */
+  .wise-card-sage {
+    background: #e8ebe6;
+    border-radius: 24px;
+    padding: 24px;
+  }
+
+  /* Pale-green feature card */
+  .wise-card-green {
+    background: #e2f6d5;
+    border-radius: 24px;
+    padding: 24px;
+  }
+
+  /* Dark surface card — for dark theme pages */
+  .wise-card-dark-surface {
+    background: #14181d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 24px;
+    color: #eaecef;
+  }
+
+  /* Dark polarity card — ink bg + lime text */
+  .wise-card-dark {
+    background: #0e0f0c;
+    border-radius: 24px;
+    padding: 24px;
+    color: #9fe870;
+  }
+
+  /* Legacy surface-card alias — some pages use it */
+  .surface-card {
+    @apply wise-card;
+  }
+
+  /* Legacy glass-card alias — settings modals and any unmigrated components */
+  .glass-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 24px;
+    border: 1px solid rgba(14,15,12,0.06);
+  }
+
+  /* ── Inputs ──────────────────────────────────────────────────────────── */
+
+  .wise-input {
+    width: 100%;
+    padding: 10px 16px;
+    height: 44px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #0e0f0c;
+    background: #ffffff;
+    border: 1px solid #0e0f0c;
+    border-radius: 12px;
+    outline: none;
+    transition: box-shadow 150ms ease;
+  }
+  .wise-input:focus {
+    box-shadow: 0 0 0 3px rgba(159, 232, 112, 0.35);
+  }
+  .wise-input::placeholder { color: #868685; }
+
+  .wise-input-dark {
+    width: 100%;
+    padding: 10px 16px;
+    height: 44px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #eaecef;
+    background: #1b2026;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    outline: none;
+    transition: box-shadow 150ms ease;
+  }
+  .wise-input-dark:focus {
+    box-shadow: 0 0 0 3px rgba(159, 232, 112, 0.35);
+  }
+  .wise-input-dark::placeholder { color: #848e9c; }
+
+  /* Legacy form-input alias */
+  .form-input {
+    @apply wise-input;
+  }
+
+  /* ── Badges ──────────────────────────────────────────────────────────── */
+
+  .badge-wise-positive {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    background: #e2f6d5;
+    color: #054d28;
+    border-radius: 9999px;
+  }
+
+  .badge-wise-positive-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    background: #123820;
+    color: #7ee787;
+    border-radius: 9999px;
+  }
+
+  .badge-wise-negative {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    background: #320707;
+    color: #ffffff;
+    border-radius: 9999px;
+  }
+
+  .badge-wise-negative-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    background: #3e1414;
+    color: #f85149;
+    border-radius: 9999px;
+  }
+
+  .badge-wise-warning {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    background: #fff5c2;
+    color: #4a3b1c;
+    border-radius: 9999px;
+  }
+
+  .badge-wise-warning-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    background: #362a08;
+    color: #ffd11a;
+    border-radius: 9999px;
+  }
+
+  .badge-wise-neutral {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    background: #e8ebe6;
+    color: #454745;
+    border-radius: 9999px;
+  }
+
+  .badge-wise-neutral-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    background: #1e232a;
+    color: #8b949e;
+    border-radius: 9999px;
+  }
+
+  /* ── Typography scale utilities ──────────────────────────────────────── */
+
+  .text-display-hero {
+    font-family: 'Manrope', sans-serif;
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 54.4px;
+    letter-spacing: 0;
+    color: #0e0f0c;
+  }
+
+  .text-display-md {
+    font-family: 'Manrope', sans-serif;
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 34px;
+    letter-spacing: 0;
+    color: #0e0f0c;
+  }
+
+  .text-display-sm {
+    font-family: 'Manrope', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 38.4px;
+    letter-spacing: -0.96px;
+    color: #0e0f0c;
+  }
+
+  .text-display-xs {
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 31.2px;
+    letter-spacing: -0.48px;
+    color: #0e0f0c;
+  }
+
+  /* Alias used in existing code */
+  .text-hero-display {
+    @apply text-display-hero;
+  }
+
+  .text-title-lg {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 30px;
+    color: #0e0f0c;
+  }
+
+  .text-title-md {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+    color: #0e0f0c;
+  }
+
+  .text-title-sm {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    color: #0e0f0c;
+  }
+
+  /* Number display */
+  .text-number-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.3px;
+  }
+  .text-number-md {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .text-number-sm {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* ── Wise Nav Shell ──────────────────────────────────────────────────── */
+
+  .wise-sidebar {
+    background: #ffffff;
+    border-right: 1px solid rgba(14,15,12,0.12);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  body.theme-dark .wise-sidebar {
+    background: #191a1d;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .wise-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #454745;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
+    position: relative;
+  }
+  .wise-nav-link:hover {
+    background: #e8ebe6;
+    color: #0e0f0c;
+  }
+  .wise-nav-link.active {
+    background: #e2f6d5;
+    color: #0e0f0c;
+  }
+
+  body.theme-dark .wise-nav-link {
+    color: #a6a7ab;
+  }
+  body.theme-dark .wise-nav-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #f2f2f0;
+  }
+  body.theme-dark .wise-nav-link.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f2f2f0;
+  }
+
+  /* Claude-style active state has no accent bar — the subtle fill above is
+     the only indicator, matching the reference sidebar. */
+
+  /* ── Utility  ─────────────────────────────────────────────────────────── */
+
+  /* Legacy aliases to keep AppShell + auth pages from breaking */
+  .surface-elevated {
+    background: #ffffff;
+    border-radius: 16px;
+  }
+
+  .btn-secondary-on-dark {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; padding: 11px 22px;
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px;
+    color: #0e0f0c; background: #e8ebe6; border: none;
+    border-radius: 24px; cursor: pointer; transition: background 150ms;
+  }
+  .btn-secondary-on-dark:hover { background: #d4d9d1; }
+
+  .btn-secondary-on-light {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; padding: 11px 22px;
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px;
+    color: #0e0f0c; background: #ffffff; border: 1px solid #0e0f0c;
+    border-radius: 24px; cursor: pointer; transition: background 150ms;
+  }
+  .btn-secondary-on-light:hover { background: #f5f8f3; }
+
+  .btn-tertiary-text {
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #0e0f0c; background: transparent; border: none;
+    font-weight: 600; cursor: pointer; font-size: 14px;
+    text-decoration: underline; transition: color 150ms;
+  }
+  .btn-tertiary-text:hover { color: #454745; }
+
+  .badge {
+    display: inline-flex; align-items: center;
+    padding: 4px 10px; font-size: 12px; font-weight: 600;
+    border-radius: 8px; background: #e8ebe6; color: #454745;
+  }
+
+  /* ── Micro-animations ─────────────────────────────────────────────────── */
+
+  @keyframes wise-fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate-wise-fade-up {
+    animation: wise-fade-up 0.35s ease forwards;
+  }
+
+  @keyframes loading-bar {
+    0%   { left: -30%; }
+    100% { left: 100%; }
+  }
+
+  /* Reset stale animations */
+  .animate-fade-in-up, .animate-fade-in, .animate-scale-in {
+    animation: wise-fade-up 0.35s ease forwards;
+  }
+}
+
+/* ── Live answer streaming ─────────────────────────────────────────────────
+   Each newly arrived word fades in. Kept outside @layer so Tailwind's purge
+   can't drop it (the class is only ever added by rehypeStreamFade). */
+@keyframes stream-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.stream-fade {
+  animation: stream-fade-in 0.6s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stream-fade { animation: none; }
+}

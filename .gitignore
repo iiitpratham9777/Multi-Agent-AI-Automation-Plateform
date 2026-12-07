@@ -1,0 +1,55 @@
+# ── Secrets ───────────────────────────────────────────────────
+.env
+*.pem
+nginx/ssl/
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# .gitignore
+*.db
+test.db
+
+# ── Node / Frontend ───────────────────────────────────────────
+node_modules/
+dist/
+.next/
+frontend/dist/
+
+# ── Docker volumes ────────────────────────────────────────────
+postgres_data/
+redis_data/
+
+# ── IDE ───────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Models (large files) ──────────────────────────────────────
+bentoml/models/
+*.gguf
+*.bin
+*.safetensors
+mapdocs/
+# ── Runtime data (per-user FAISS memory indices) ───────────────
+data/faiss/*
+!data/faiss/.gitkeep

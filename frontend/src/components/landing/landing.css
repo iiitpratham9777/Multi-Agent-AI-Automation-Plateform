@@ -1,0 +1,1197 @@
+/* =====================================================
+   Landing page styles — scoped under .kimi-landing only.
+   Everything else in the app (login/register/tasks/admin)
+   uses its own design system in src/index.css and is
+   untouched by these rules.
+   ===================================================== */
+
+.kimi-landing {
+  font-family: 'PP Neue Montreal', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.kimi-landing .display-heading {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: #F5F3EE;
+}
+
+/* =====================================================
+   Hero v2 — centered entry-point layout
+   ===================================================== */
+
+.hero-v2 {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #131417;
+}
+
+.hero-v2__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-v2__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(900px, 140vw);
+  height: min(900px, 140vw);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 35%, rgba(5, 7, 12, 0) 65%);
+  filter: blur(10px);
+}
+
+.hero-v2__grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(245, 243, 238, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 0%, transparent 75%);
+}
+
+.hero-v2__symbols {
+  position: absolute;
+  inset: 0;
+  opacity: 0.92;
+  background-image: url('/images/bg-symbols-tile.png');
+  background-repeat: repeat;
+  background-size: 480px 480px;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 0%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 0%, transparent 85%);
+}
+
+.hero-v2__rays,
+.intro-v2__rays {
+  position: absolute;
+  inset: -20% -15% auto -15%;
+  height: 130%;
+  background: repeating-linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0.06) 2px,
+    rgba(255, 255, 255, 0) 70px,
+    rgba(255, 255, 255, 0.035) 74px,
+    rgba(255, 255, 255, 0) 160px
+  );
+  mask-image: radial-gradient(ellipse 65% 55% at 62% 0%, #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 65% 55% at 62% 0%, #000 0%, transparent 72%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.hero-v2__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 420px;
+  padding: 96px 28px 64px;
+  margin: 0 auto;
+}
+
+.hero-v2__mark {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  animation: heroMarkIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-v2__mark-glow {
+  position: absolute;
+  inset: -30%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 70%);
+  filter: blur(14px);
+}
+
+.hero-v2__mark-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.25));
+}
+
+.hero-v2__wordmark-img {
+  width: 190px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.18));
+}
+
+.hero-v2__tagline {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(245, 243, 238, 0.45);
+  margin-bottom: 28px;
+}
+
+.hero-v2__tagline-accent {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.hero-v2__headline-accent {
+  color: #ffffff;
+}
+
+.hero-v2__subtext {
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(245, 243, 238, 0.55);
+  max-width: 340px;
+  margin: 16px 0 36px;
+}
+
+.hero-v2__oauth-error {
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: 13px;
+  color: #fca5a5;
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin: -16px 0 20px;
+  width: 100%;
+}
+
+.hero-v2__actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero-v2__btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  border-radius: 100px;
+  padding: 13px 20px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: 1px solid transparent;
+}
+
+.hero-v2__btn--google {
+  background: #f5f3ee;
+  color: #0c1222;
+}
+
+.hero-v2__btn--google:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.hero-v2__btn--ghost {
+  background: rgba(245, 243, 238, 0.05);
+  color: #f5f3ee;
+  border-color: rgba(245, 243, 238, 0.12);
+}
+
+.hero-v2__btn--ghost:hover {
+  background: rgba(245, 243, 238, 0.09);
+  border-color: rgba(245, 243, 238, 0.2);
+}
+
+.hero-v2__btn--outline {
+  background: transparent;
+  color: rgba(245, 243, 238, 0.85);
+  border-color: rgba(245, 243, 238, 0.18);
+}
+
+.hero-v2__btn--outline:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #f5f3ee;
+}
+
+.hero-v2__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 2px 0;
+}
+
+.hero-v2__divider span {
+  flex: 1;
+  height: 1px;
+  background: rgba(245, 243, 238, 0.12);
+}
+
+.hero-v2__divider em {
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(245, 243, 238, 0.35);
+}
+
+.hero-v2__signin {
+  margin-top: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: 13px;
+  color: rgba(245, 243, 238, 0.5);
+}
+
+.hero-v2__signin span {
+  color: #ffffff;
+}
+
+.hero-v2__signin:hover span {
+  text-decoration: underline;
+}
+
+.hero-v2__legal {
+  margin-top: 18px;
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(245, 243, 238, 0.35);
+}
+
+.hero-v2__legal a {
+  color: rgba(245, 243, 238, 0.55);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hero-v2__legal a:hover {
+  color: #34d399;
+}
+
+.auth-v2__legal {
+  margin-top: 14px;
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(245, 243, 238, 0.35);
+}
+
+.auth-v2__legal a {
+  color: rgba(245, 243, 238, 0.55);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.auth-v2__legal a:hover {
+  color: #34d399;
+}
+
+@keyframes heroMarkIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-v2__content {
+    max-width: 460px;
+    padding: 120px 40px 96px;
+  }
+
+  .hero-v2__mark {
+    width: 84px;
+    height: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-v2__mark {
+    animation: none;
+  }
+}
+
+/* =====================================================
+   Auth pages (Login/Register) — reuse hero-v2 background
+   and button system, add form-field styles + solid button.
+   ===================================================== */
+
+.auth-v2 {
+  min-height: 100svh;
+  width: 100%;
+}
+
+.auth-v2__content {
+  padding-top: 64px;
+  padding-bottom: 48px;
+  padding-left: 32px;
+  padding-right: 32px;
+  border-radius: 20px;
+  background: rgba(245, 243, 238, 0.025);
+  border: 1px solid rgba(245, 243, 238, 0.06);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.auth-v2__mark {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.25));
+  margin-bottom: 12px;
+}
+
+.auth-v2__wordmark-img {
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.16));
+}
+
+.auth-v2__heading {
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: #f5f3ee;
+  margin: 0 0 28px;
+}
+
+.hero-v2__btn--primary {
+  background: #ffffff;
+  color: #131417;
+  font-weight: 600;
+}
+
+.hero-v2__btn--primary:hover:not(:disabled) {
+  background: #e6e6e6;
+  transform: translateY(-1px);
+}
+
+.hero-v2__btn--primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.auth-v2__field {
+  width: 100%;
+  text-align: left;
+}
+
+.auth-v2__field + .auth-v2__field {
+  margin-top: 14px;
+}
+
+.auth-v2__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: 12px;
+  color: rgba(245, 243, 238, 0.5);
+  margin-bottom: 6px;
+}
+
+.auth-v2__label a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.auth-v2__label a:hover {
+  text-decoration: underline;
+}
+
+.auth-v2__input {
+  width: 100%;
+  padding: 12px 16px;
+  height: 44px;
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: 14px;
+  color: #f5f3ee;
+  background: rgba(245, 243, 238, 0.045);
+  border: 1px solid rgba(245, 243, 238, 0.12);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.auth-v2__input::placeholder {
+  color: rgba(245, 243, 238, 0.3);
+}
+
+.auth-v2__input:focus {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(245, 243, 238, 0.065);
+}
+
+.auth-v2__input--error {
+  border-color: rgba(248, 113, 113, 0.6);
+}
+
+.auth-v2__error-text {
+  font-size: 12px;
+  color: #fca5a5;
+  margin-top: 6px;
+}
+
+.auth-v2__strength {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.auth-v2__strength-track {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+}
+
+.auth-v2__strength-bar {
+  height: 3px;
+  flex: 1;
+  border-radius: 999px;
+  background: rgba(245, 243, 238, 0.12);
+}
+
+.auth-v2__strength-bar.is-filled {
+  background: var(--strength-color, #ffffff);
+}
+
+.auth-v2__strength-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(245, 243, 238, 0.5);
+  white-space: nowrap;
+}
+
+.auth-v2__submit {
+  margin-top: 20px;
+}
+
+.auth-v2__footer {
+  margin-top: 24px;
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: 13px;
+  color: rgba(245, 243, 238, 0.5);
+}
+
+.auth-v2__footer a {
+  color: #ffffff;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.auth-v2__footer a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .auth-v2__content {
+    padding-top: 72px;
+  }
+}
+
+/* =====================================================
+   Intro — first section on the page. Reason-to-scroll only,
+   no auth chrome. Reuses the hero-v2 near-black/emerald palette
+   so the transition into <Hero /> feels continuous.
+   ===================================================== */
+
+.intro-v2 {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #131417;
+}
+
+.intro-v2__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.intro-v2__glow {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: min(1000px, 150vw);
+  height: min(700px, 100vw);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(5, 7, 12, 0) 70%);
+  filter: blur(20px);
+}
+
+.intro-v2__grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+  background-image: radial-gradient(rgba(245, 243, 238, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 65% 55% at 50% 35%, #000 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 65% 55% at 50% 35%, #000 0%, transparent 75%);
+}
+
+.intro-v2__content {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  padding: 0 28px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Side rails — pure ornament to stop the centered column from
+   floating in empty space on wide/laptop screens. Hidden below
+   1100px; mobile and tablet layouts are untouched. */
+.intro-v2__rail {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .intro-v2__rail {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transform: translateY(-50%);
+  }
+
+  .intro-v2__rail--left {
+    left: clamp(24px, 4vw, 64px);
+    flex-direction: column;
+  }
+
+  .intro-v2__rail--right {
+    right: clamp(24px, 4vw, 64px);
+    flex-direction: column;
+  }
+
+  .intro-v2__rail-line {
+    width: 1px;
+    height: 64px;
+    background: linear-gradient(to bottom, transparent, rgba(245, 243, 238, 0.18), transparent);
+  }
+
+  .intro-v2__rail-text {
+    writing-mode: vertical-rl;
+    font-family: 'PP Neue Montreal', system-ui, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: rgba(245, 243, 238, 0.3);
+    white-space: nowrap;
+  }
+
+  .intro-v2__rail--left .intro-v2__rail-text {
+    transform: rotate(180deg);
+  }
+}
+
+.intro-v2__eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(245, 243, 238, 0.45);
+  margin-bottom: 24px;
+}
+
+.intro-v2__headline {
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: clamp(32px, 5.4vw, 58px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #F5F3EE;
+}
+
+.intro-v2__headline-accent {
+  color: #ffffff;
+}
+
+.intro-v2__subtext {
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(245, 243, 238, 0.55);
+  max-width: 480px;
+  margin: 24px auto 0;
+}
+
+.intro-v2__cta {
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  margin-top: 40px;
+  background: transparent;
+  color: #F5F3EE;
+  border: 1px solid rgba(245, 243, 238, 0.25);
+  border-radius: 100px;
+  padding: 14px 34px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.intro-v2__pipeline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 32px auto 0;
+  flex-wrap: wrap;
+}
+
+.intro-v2__pipeline-step {
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(245, 243, 238, 0.5);
+  padding: 7px 14px;
+  border-radius: 100px;
+  border: 1px solid rgba(245, 243, 238, 0.1);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.intro-v2__pipeline-step:hover {
+  color: #F5F3EE;
+  border-color: rgba(245, 243, 238, 0.28);
+}
+
+.intro-v2__pipeline-arrow {
+  color: rgba(245, 243, 238, 0.25);
+  font-size: 13px;
+}
+
+.intro-v2__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.intro-v2__cta-arrow {
+  display: inline-flex;
+  transition: transform 0.25s ease;
+}
+
+.intro-v2__cta:hover .intro-v2__cta-arrow {
+  transform: translateX(4px);
+}
+
+.intro-v2__cta:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.intro-v2__scroll-cue {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(245, 243, 238, 0.4);
+  transition: color 0.3s ease;
+}
+
+.intro-v2__scroll-cue:hover {
+  color: rgba(245, 243, 238, 0.8);
+}
+
+.intro-v2__scroll-cue-line {
+  width: 1px;
+  height: 28px;
+  background: currentColor;
+  animation: introScrollLine 1.8s ease-in-out infinite;
+}
+
+@keyframes introScrollLine {
+  0%, 100% { transform: scaleY(0.4); opacity: 0.4; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-v2__scroll-cue-line { animation: none; }
+}
+
+/* =====================================================
+   Hero split layout — mockup on the left, existing auth
+   panel on the right. Below tablet width it stacks with
+   the panel first (auth stays the priority on mobile).
+   ===================================================== */
+
+.hero-v2--split .hero-v2__content {
+  margin: 0;
+  max-width: 420px;
+  padding: 64px 28px;
+}
+
+.hero-v2__split {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+}
+
+.hero-v2__split-left {
+  flex: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .hero-v2__split-left {
+    display: flex;
+  }
+
+  .hero-v2--split .hero-v2__content {
+    padding: 64px 0;
+  }
+}
+
+/* ---- Hero mockup ("integrated into a real product") ---- */
+
+.hero-mockup {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+}
+
+.hero-mockup__glow {
+  position: absolute;
+  inset: -15%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+  filter: blur(30px);
+  z-index: 0;
+}
+
+.hero-mockup__window {
+  position: relative;
+  z-index: 1;
+  background: rgba(32, 32, 34, 0.9);
+  border: 1px solid rgba(245, 243, 238, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  transform: perspective(1400px) rotateY(6deg) rotateX(2deg);
+  animation: heroMockupFloat 6s ease-in-out infinite;
+}
+
+@keyframes heroMockupFloat {
+  0%, 100% { transform: perspective(1400px) rotateY(6deg) rotateX(2deg) translateY(0); }
+  50% { transform: perspective(1400px) rotateY(6deg) rotateX(2deg) translateY(-10px); }
+}
+
+.hero-mockup__chrome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(20, 20, 21, 0.9);
+  border-bottom: 1px solid rgba(245, 243, 238, 0.06);
+}
+
+.hero-mockup__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.hero-mockup__dot--a { background: #ff5f56; }
+.hero-mockup__dot--b { background: #ffbd2e; }
+.hero-mockup__dot--c { background: #27c93f; }
+
+.hero-mockup__chrome-url {
+  margin-left: 8px;
+  font-size: 11px;
+  color: rgba(245, 243, 238, 0.3);
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+}
+
+.hero-mockup__body {
+  padding: 20px;
+}
+
+.hero-mockup__body-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.hero-mockup__badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #131417;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+
+.hero-mockup__body-title {
+  font-size: 13px;
+  color: rgba(245, 243, 238, 0.55);
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+}
+
+.hero-mockup__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero-mockup__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(245, 243, 238, 0.03);
+  border: 1px solid rgba(245, 243, 238, 0.05);
+}
+
+.hero-mockup__status {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.hero-mockup__status--done { background: #ffffff; }
+.hero-mockup__status--active {
+  background: #D4A574;
+  animation: heroMockupPulse 1.4s ease-in-out infinite;
+}
+.hero-mockup__status--idle { background: rgba(245, 243, 238, 0.2); }
+
+@keyframes heroMockupPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.hero-mockup__row-agent {
+  font-size: 12px;
+  font-weight: 500;
+  color: #F5F3EE;
+  width: 68px;
+  flex-shrink: 0;
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+}
+
+.hero-mockup__row-task {
+  font-size: 12px;
+  color: rgba(245, 243, 238, 0.4);
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-mockup__chip {
+  position: absolute;
+  z-index: 2;
+  font-size: 11px;
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  color: #F5F3EE;
+  background: rgba(32, 32, 34, 0.95);
+  border: 1px solid rgba(245, 243, 238, 0.1);
+  border-radius: 100px;
+  padding: 8px 14px;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.hero-mockup__chip--top {
+  top: -14px;
+  right: 20px;
+}
+
+.hero-mockup__chip--bottom {
+  bottom: -14px;
+  left: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mockup__window,
+  .hero-mockup__status--active {
+    animation: none;
+  }
+}
+
+/* =====================================================
+   Nav — animated MAP wordmark + compact auth buttons
+   ===================================================== */
+
+.nav-logo {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nav-logo__letter {
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: linear-gradient(120deg, #F5F3EE 0%, #ffffff 45%, #F5F3EE 70%, #ffffff 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: navLogoShimmer 5s linear infinite;
+}
+
+@keyframes navLogoShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: -220% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-logo__letter {
+    animation: none;
+  }
+}
+
+.nav-auth-btn {
+  font-family: 'PP Neue Montreal', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.nav-auth-btn--login {
+  background: none;
+  border: none;
+  color: rgba(245, 243, 238, 0.65);
+  padding: 6px 4px;
+}
+
+.nav-auth-btn--login:hover {
+  color: #F5F3EE;
+}
+
+.nav-auth-btn--signup {
+  background: transparent;
+  border: 1px solid rgba(245, 243, 238, 0.25);
+  border-radius: 100px;
+  color: #F5F3EE;
+  padding: 7px 18px;
+}
+
+.nav-auth-btn--signup:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* =====================================================
+   Responsive section layout — Architecture/Pipeline/
+   Features/UseCases/Footer previously used fixed multi-
+   column CSS grids as inline styles with NO mobile
+   breakpoint at all, which squeezed 2-6 columns into
+   phone-width screens and made everything overlap/clip.
+   These classes replace those inline grid props and stack
+   to a single column on mobile, widening progressively.
+   ===================================================== */
+
+.landing-section {
+  padding: 72px 20px;
+}
+@media (min-width: 640px) {
+  .landing-section { padding: 100px 32px; }
+}
+@media (min-width: 1024px) {
+  .landing-section { padding: 140px 40px; }
+}
+
+.landing-section--cta {
+  padding: 88px 20px;
+}
+@media (min-width: 640px) {
+  .landing-section--cta { padding: 120px 32px; }
+}
+@media (min-width: 1024px) {
+  .landing-section--cta { padding: 160px 40px; }
+}
+
+/* Text + diagram split (Architecture / Features): stacked on mobile */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+@media (min-width: 900px) {
+  .split-grid { grid-template-columns: 1fr 1fr; gap: 60px; }
+}
+
+/* Pipeline's split is 55/45 instead of 50/50 at desktop width */
+.split-grid--pipeline {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .split-grid--pipeline { grid-template-columns: 55% 45%; }
+}
+
+/* SVG diagram wrappers had a fixed minHeight (560/500px) that left a big
+   blank gap once the SVG itself scaled down on narrow screens. */
+.diagram-wrap {
+  min-height: 300px;
+}
+@media (min-width: 640px) {
+  .diagram-wrap { min-height: 420px; }
+}
+@media (min-width: 900px) {
+  .diagram-wrap { min-height: 560px; }
+}
+
+.diagram-wrap--pipeline {
+  min-height: 260px;
+}
+@media (min-width: 640px) {
+  .diagram-wrap--pipeline { min-height: 380px; }
+}
+@media (min-width: 900px) {
+  .diagram-wrap--pipeline { min-height: 500px; }
+}
+
+.tech-stack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+@media (min-width: 420px) {
+  .tech-stack-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+}
+
+/* Features "card wall" — 4 columns at desktop was forcing sub-90px-wide
+   cards on phones, so title/subtitle text overlapped the card edges. */
+.feature-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 96px;
+  gap: 10px;
+}
+@media (min-width: 420px) {
+  .feature-cards-grid { grid-auto-rows: 110px; gap: 14px; }
+}
+@media (min-width: 640px) {
+  .feature-cards-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.pipeline-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+@media (min-width: 480px) {
+  .pipeline-stats-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 900px) {
+  .pipeline-stats-grid { grid-template-columns: repeat(6, 1fr); gap: 24px; }
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+@media (min-width: 640px) {
+  .footer-grid { grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+@media (min-width: 640px) {
+  .footer-bottom { flex-direction: row; justify-content: space-between; align-items: center; }
+}
+
+.usecases-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 640px) {
+  .usecases-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+}
+@media (min-width: 1024px) {
+  .usecases-grid { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+}
+
+/* Fallback section's circular image was `position: absolute` directly on
+   top of the paragraph text on every screen below ~1100px wide — the main
+   overlap bug on mobile. It now flows in normal document order below the
+   text (small, centered) and only becomes an absolute side-by-side overlay
+   once the viewport is wide enough for both to fit without touching. */
+.fallback-image {
+  position: relative;
+  display: block;
+  margin: 40px auto 0;
+  width: min(320px, 78vw);
+  height: min(320px, 78vw);
+}
+@media (min-width: 1100px) {
+  .fallback-image {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    margin: 0;
+    width: 500px;
+    height: 500px;
+    transform: translateY(-50%);
+  }
+}
